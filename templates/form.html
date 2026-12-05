@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+<form method="post" class="card form">{% csrf_token %}
+{% for field in fields %}<label>{{ field.label }}
+{% if field.type == "select" %}<select name="{{ field.name }}" {% if field.required %}required{% endif %}>
+{% for option in field.options %}<option value="{{ option.value }}" {% if option.selected %}selected{% endif %}>{{ option.label }}</option>{% endfor %}
+</select>
+{% elif field.type == "textarea" %}<textarea name="{{ field.name }}" rows="3">{{ field.value|default:"" }}</textarea>
+{% else %}<input type="{{ field.type|default:'text' }}" name="{{ field.name }}" value="{{ field.value|default:'' }}"
+{% if field.required %}required{% endif %} {% if field.step %}step="{{ field.step }}"{% endif %}>{% endif %}
+</label>{% endfor %}
+<div class="actions"><button class="btn primary" type="submit">Save</button><a class="btn" href="{{ cancel }}">Cancel</a></div>
+</form>
+{% endblock %}

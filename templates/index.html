@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Clinic dashboard</h1><p class="muted">Booking overview for {{ today }}.</p>
+<div class="stats">
+<div class="stat"><span>Doctors</span><strong>{{ doctors }}</strong></div>
+<div class="stat"><span>Patients</span><strong>{{ patients }}</strong></div>
+<div class="stat"><span>Open slots</span><strong>{{ open_slots }}</strong></div>
+<div class="stat"><span>Appointments today</span><strong>{{ today_appointments }}</strong></div>
+</div>
+<div class="card"><div class="head"><h2>Latest appointments</h2><a class="btn" href="/slots/">Book a slot</a></div>
+<table><thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th></tr></thead><tbody>
+{% for item in recent %}<tr><td><a href="/appointments/{{ item.pk }}/">{{ item.patient.name }}</a></td>
+<td>Dr. {{ item.slot.doctor.name }}</td><td>{{ item.slot.date }} {{ item.slot.start_time|time:"H:i" }}</td>
+<td>{{ item.get_status_display }}</td></tr>
+{% empty %}<tr><td colspan="4">No appointments yet.</td></tr>{% endfor %}</tbody></table></div>
+<div class="card"><h2>Quick actions</h2><p><a class="btn" href="/slots/new/">Publish a slot</a>
+<a class="btn" href="/patients/new/">Register a patient</a><a class="btn" href="/doctors/new/">Add a doctor</a></p></div>
+{% endblock %}
